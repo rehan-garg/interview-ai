@@ -1,0 +1,623 @@
+.interview-page,
+.loading-screen {
+    min-height: 100vh;
+    color: #e7e9f5;
+    background:
+        radial-gradient(ellipse at 50% 12%, rgba(27, 54, 75, 0.34), transparent 48%),
+        #10131d;
+}
+
+.interview-page {
+    padding: 1rem 0.65rem;
+
+    .interview-layout {
+        display: grid;
+        width: min(100%, 1440px);
+        min-height: calc(100vh - 2rem);
+        grid-template-columns: minmax(190px, 220px) 1px minmax(0, 1fr) 1px minmax(220px, 270px);
+        gap: 1.25rem;
+        margin: 0 auto;
+        padding: 1.4rem;
+        border: 1px solid #6b5cff;
+        border-radius: 0.8rem;
+        background: rgba(16, 19, 29, 0.72);
+        box-shadow: 0 0 0 1px rgba(107, 92, 255, 0.08);
+    }
+
+    .interview-nav {
+        position: sticky;
+        top: 1.4rem;
+        display: flex;
+        height: fit-content;
+        min-height: calc(100vh - 5rem);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    .nav-content {
+        display: grid;
+        align-content: start;
+        gap: 0.4rem;
+    }
+
+    .interview-nav__label,
+    .match-score__label,
+    .skill-gaps__label {
+        margin: 0 0 0.65rem;
+        color: #9ca5b9;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
+
+    .interview-nav__item {
+        display: flex;
+        min-height: 2.8rem;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid transparent;
+        border-radius: 0.55rem;
+        background: transparent;
+        color: #aeb6c8;
+        font: inherit;
+        font-size: 0.82rem;
+        text-align: left;
+        cursor: pointer;
+        transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+
+        &:hover {
+            border-color: rgba(126, 139, 164, 0.12);
+            background: #1b202b;
+            color: #f0f1fa;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #7567ff;
+            outline-offset: 2px;
+        }
+
+        &.interview-nav__item--active {
+            border-color: rgba(117, 103, 255, 0.3);
+            background: rgba(117, 103, 255, 0.13);
+            color: #c9c4ff;
+        }
+    }
+
+    .interview-nav__icon {
+        display: grid;
+        width: 1.8rem;
+        height: 1.8rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 0.4rem;
+        background: #252a36;
+        color: #53c9ff;
+    }
+
+    .button.primary-button {
+        display: flex;
+        min-height: 2.8rem;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid rgba(171, 160, 255, 0.5);
+        border-radius: 0.6rem;
+        background: linear-gradient(105deg, #7875ff 0%, #6439ee 58%, #531dcc 100%);
+        box-shadow: 0 8px 25px rgba(84, 53, 224, 0.2);
+        color: #11133e;
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: filter 160ms ease, transform 160ms ease;
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+
+        &:active {
+            transform: translateY(1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid #a9a2ff;
+            outline-offset: 3px;
+        }
+    }
+
+    .interview-divider,
+    .sidebar-divider {
+        background: rgba(126, 139, 164, 0.16);
+    }
+
+    .interview-content {
+        min-width: 0;
+        padding: 0.15rem 0;
+    }
+
+    .content-header {
+        display: flex;
+        min-height: 2.8rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin-bottom: 1.1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(126, 139, 164, 0.16);
+
+        h2 {
+            margin: 0;
+            color: #f0f1fa;
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+            font-weight: 650;
+            letter-spacing: -0.035em;
+        }
+    }
+
+    .content-header__count {
+        flex: 0 0 auto;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid rgba(126, 139, 164, 0.12);
+        border-radius: 1rem;
+        background: #202531;
+        color: #aeb6c8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.63rem;
+    }
+
+    .q-list,
+    .roadmap-list {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .q-card,
+    .roadmap-day {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(126, 139, 164, 0.12);
+        border-radius: 0.7rem;
+        background: #1b202b;
+        transition: border-color 160ms ease, background 160ms ease;
+
+        &:hover {
+            border-color: rgba(117, 103, 255, 0.38);
+        }
+    }
+
+    .q-card__header {
+        display: flex;
+        min-height: 4.25rem;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.9rem 1rem;
+        cursor: pointer;
+    }
+
+    .q-card__index {
+        display: grid;
+        width: 2.15rem;
+        height: 2.15rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgba(93, 192, 255, 0.16);
+        border-radius: 0.55rem;
+        background: #252d3b;
+        color: #53c9ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+    }
+
+    .q-card__question {
+        flex: 1;
+        margin: 0;
+        color: #e7e9f5;
+        font-size: 0.86rem;
+        font-weight: 550;
+        line-height: 1.55;
+    }
+
+    .q-card__chevron {
+        display: grid;
+        width: 1.8rem;
+        height: 1.8rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #252a36;
+        color: #9ca5b9;
+        transition: color 160ms ease, transform 160ms ease;
+
+        &.q-card__chevron--open {
+            color: #a9a2ff;
+            transform: rotate(180deg);
+        }
+    }
+
+    .q-card__body {
+        display: grid;
+        gap: 0.9rem;
+        padding: 0 1rem 1rem 4rem;
+    }
+
+    .q-card__section {
+        p {
+            margin: 0.45rem 0 0;
+            color: #b4bbcd;
+            font-size: 0.79rem;
+            line-height: 1.7;
+        }
+    }
+
+    .q-card__tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.28rem 0.55rem;
+        border-radius: 1rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.62rem;
+        font-weight: 650;
+    }
+
+    .q-card__tag--intention {
+        background: rgba(55, 202, 255, 0.1);
+        color: #69d6ff;
+    }
+
+    .q-card__tag--answer {
+        background: rgba(117, 103, 255, 0.14);
+        color: #b7adff;
+    }
+
+    .roadmap-list {
+        position: relative;
+    }
+
+    .roadmap-day {
+        position: relative;
+        padding: 1rem;
+
+        &::before {
+            position: absolute;
+            top: 3.3rem;
+            bottom: 1rem;
+            left: 1.9rem;
+            width: 1px;
+            background: rgba(117, 103, 255, 0.28);
+            content: "";
+        }
+    }
+
+    .roadmap-day__header {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .roadmap-day__badge {
+        z-index: 1;
+        flex: 0 0 auto;
+        padding: 0.38rem 0.6rem;
+        border: 1px solid rgba(117, 103, 255, 0.3);
+        border-radius: 1rem;
+        background: #292648;
+        color: #c9c4ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .roadmap-day__focus {
+        margin: 0.15rem 0 0;
+        color: #e8eaf4;
+        font-size: 0.88rem;
+        font-weight: 650;
+        line-height: 1.45;
+    }
+
+    .roadmap-day__tasks {
+        display: grid;
+        gap: 0.65rem;
+        margin: 0.9rem 0 0 0.4rem;
+        padding: 0 0 0 2.3rem;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            color: #b4bbcd;
+            font-size: 0.78rem;
+            line-height: 1.6;
+        }
+    }
+
+    .roadmap-day__bullet {
+        width: 0.38rem;
+        height: 0.38rem;
+        flex: 0 0 auto;
+        margin-top: 0.43rem;
+        border-radius: 50%;
+        background: #37caff;
+        box-shadow: 0 0 0 3px rgba(55, 202, 255, 0.1);
+    }
+
+    .interview-sidebar {
+        display: flex;
+        height: fit-content;
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 0.2rem 0;
+    }
+
+    .match-score {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.25rem 0 0.3rem;
+        text-align: center;
+    }
+
+    .match-score__label {
+        align-self: stretch;
+        text-align: left;
+    }
+
+    .match-score__ring {
+        position: relative;
+        display: flex;
+        width: 9.5rem;
+        aspect-ratio: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0.35rem 0 0.8rem;
+        border-radius: 50%;
+        background: conic-gradient(
+            var(--score-color) 0deg calc(var(--score) * 3.6deg),
+            #2b3040 calc(var(--score) * 3.6deg) 360deg
+        );
+
+        &::before {
+            position: absolute;
+            inset: 0.55rem;
+            border: 1px solid rgba(126, 139, 164, 0.12);
+            border-radius: inherit;
+            background: #161a25;
+            content: "";
+        }
+
+        .match-score__value,
+        .match-score__pct {
+            z-index: 1;
+        }
+    }
+
+    .score--high {
+        --score-color: #37caff;
+    }
+
+    .score--mid {
+        --score-color: #f0bd67;
+    }
+
+    .score--low {
+        --score-color: #ff758c;
+    }
+
+    .match-score__value {
+        color: #f0f1fa;
+        font-size: 2.35rem;
+        font-weight: 750;
+        letter-spacing: -0.07em;
+        line-height: 1;
+    }
+
+    .match-score__pct {
+        margin-top: 0.2rem;
+        color: #9ca5b9;
+        font-size: 0.72rem;
+    }
+
+    .match-score__sub {
+        margin: 0;
+        color: #b4bbcd;
+        font-size: 0.78rem;
+    }
+
+    .skill-gaps__list {
+        display: grid;
+        gap: 0.55rem;
+    }
+
+    .skill-tag {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.62rem 0.7rem;
+        border: 1px solid rgba(126, 139, 164, 0.12);
+        border-radius: 0.5rem;
+        background: #1b202b;
+        color: #dce0ec;
+        font-size: 0.75rem;
+        line-height: 1.4;
+
+        &::before {
+            width: 0.42rem;
+            height: 0.42rem;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background: #f0bd67;
+            content: "";
+        }
+    }
+
+    .skill-tag--medium::before {
+        background: #f0bd67;
+        box-shadow: 0 0 0 3px rgba(240, 189, 103, 0.1);
+    }
+
+    .skill-tag--low::before {
+        background: #37caff;
+        box-shadow: 0 0 0 3px rgba(55, 202, 255, 0.1);
+    }
+
+    .skill-tag--high::before {
+        background: #ff758c;
+        box-shadow: 0 0 0 3px rgba(255, 117, 140, 0.1);
+    }
+}
+
+.loading-screen {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+
+    h1 {
+        margin: 0;
+        padding: 2rem;
+        border: 1px solid #6b5cff;
+        border-radius: 0.8rem;
+        background: rgba(16, 19, 29, 0.72);
+        color: #e7e9f5;
+        font-size: clamp(1rem, 3vw, 1.4rem);
+        font-weight: 650;
+        text-align: center;
+    }
+}
+
+@media (max-width: 1100px) {
+    .interview-page {
+        .interview-layout {
+            grid-template-columns: minmax(165px, 190px) 1px minmax(0, 1fr) 1px minmax(190px, 225px);
+            gap: 0.9rem;
+            padding: 1.1rem;
+        }
+    }
+}
+
+@media (max-width: 850px) {
+    .interview-page {
+        .interview-layout {
+            grid-template-columns: minmax(0, 1fr) 230px;
+            gap: 1rem;
+        }
+
+        .interview-nav {
+            position: static;
+            min-height: 0;
+            grid-column: 1 / -1;
+        }
+
+        .nav-content {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .interview-nav__label {
+            grid-column: 1 / -1;
+        }
+
+        .button.primary-button {
+            width: fit-content;
+            align-self: flex-end;
+        }
+
+        .interview-divider {
+            display: none;
+        }
+
+        .interview-content {
+            grid-column: 1;
+        }
+
+        .interview-sidebar {
+            grid-column: 2;
+        }
+    }
+}
+
+@media (max-width: 620px) {
+    .interview-page {
+        padding: 0.5rem;
+
+        .interview-layout {
+            min-height: calc(100vh - 1rem);
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+            padding: 0.9rem;
+        }
+
+        .interview-nav,
+        .interview-content,
+        .interview-sidebar {
+            grid-column: 1;
+        }
+
+        .nav-content {
+            grid-template-columns: 1fr;
+        }
+
+        .interview-nav__label {
+            grid-column: 1;
+        }
+
+        .interview-nav__item {
+            min-height: 2.55rem;
+        }
+
+        .button.primary-button {
+            width: 100%;
+        }
+
+        .content-header {
+            align-items: flex-start;
+        }
+
+        .q-card__header {
+            align-items: flex-start;
+            padding: 0.8rem;
+        }
+
+        .q-card__index {
+            width: 1.9rem;
+            height: 1.9rem;
+        }
+
+        .q-card__body {
+            padding: 0 0.8rem 0.9rem;
+        }
+
+        .roadmap-day {
+            padding: 0.8rem;
+        }
+
+        .roadmap-day__header {
+            gap: 0.55rem;
+        }
+
+        .roadmap-day__tasks {
+            padding-left: 1.75rem;
+        }
+
+        .roadmap-day::before {
+            left: 1.7rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .interview-page *,
+    .interview-page *::before,
+    .interview-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

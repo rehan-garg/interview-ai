@@ -2,6 +2,10 @@ const pdfParse = require('pdf-parse')
 const generateInterviewReport = require('../services/ai.service')
 const interviewReportModel = require('../models/interviewReport.model')
 
+
+/**
+ * @description controller to generate interview report based on user self descroption, resume and job description
+ */
 async function generateInterviewReportController(req, res) {
     
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
@@ -28,4 +32,39 @@ async function generateInterviewReportController(req, res) {
 }
 
 
-module.exports = { generateInterviewReportController }
+/**
+ * 
+ */
+async function getInterviewReportByIdController(req, res) {
+    const {interviewId} = req.params
+
+    const interviewReport = await interviewReportModel.findOne({
+        _id: interviewId,
+        user: req.user.id
+    })
+
+    if(!interviewReport) {
+        return res.status(401).json({
+            message: "Interview report not found"
+        })
+    }
+
+    return res.status(200).json({
+        message: "Interview report fetched successfully",
+        interviewReport
+    })
+}
+
+/**
+ * @description controller to get all interview reports of a user
+ */
+async function getAllInterviewReportsController(req, res) {
+    const interviewReports = interviewReportModel.find({id: req.user.id}).sort({createdAt: -1}).select("-resume selfDescription -jobDescription -__v -updatedAt -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan ")
+
+    return res.status(200).json({
+        message: "Interview reports fecthed successfully",
+        interviewReports
+    })
+}
+
+module.exports = { generateInterviewReportController, getInterviewReportByIdController, getAllInterviewReportsController }
