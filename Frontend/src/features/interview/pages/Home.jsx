@@ -1,6 +1,31 @@
 import "../style/home.scss"
+import { useInterview } from "../hooks/useInterview"
+import { useState } from "react"
+import { useRef } from "react"
+import { useNavigate } from "react-router"
 
 export default function Home() {
+    const {loading, generateReport} = useInterview()
+    const [jobDescription, setJobDescription] = useState("")
+    const [selfDescription, setSelfDescription] = useState("")
+    const resumeInputRef = useRef()
+    const navigate = useNavigate()
+
+    if(loading) {
+        return (
+            <main className="loading-screen">
+                <h1>Loading your interview plan...</h1>
+            </main>
+        )
+    }
+
+    const handleGenerateReport = async () => {
+        const resumeFile = resumeInputRef.current.files[0]
+
+        const data = await generateReport({jobDescription, selfDescription, resumeFile})
+        navigate(`/interview/${data._id}`)
+    }
+
     return (
         <main className="home">
             <section className="report-builder" aria-labelledby="report-title">
@@ -31,6 +56,7 @@ export default function Home() {
                             Target job description
                         </label>
                         <textarea
+                            onChange={(e) => setJobDescription(e.target.value)}
                             id="jobDescription"
                             name="jobDescription"
                             placeholder={`Paste full job description, responsibilities, required qualifications, or key skills...\n\n e.g. "We are looking for a Staff Frontend Engineer proficient in React, TypeScript, and micro-frontend architectures with 6+ years designing high-throughput web applications..."`}
@@ -52,10 +78,10 @@ export default function Home() {
                             </div>
 
                             <label className="upload-area" htmlFor="resume">
-                                <input type="file" name="resume" id="resume" accept=".pdf,application/pdf" />
+                                <input ref={resumeInputRef} type="file" name="resume" id="resume" accept=".pdf,application/pdf" />
                                 <span className="upload-icon" aria-hidden="true">⇧</span>
                                 <strong>Click to browse for your PDF</strong>
-                                <span className="upload-hint">PDF up to 10MB (ATS format optimized)</span>
+                                <span className="upload-hint">PDF up to 3MB (ATS format optimized)</span>
                             </label>
                         </section>
 
@@ -72,13 +98,16 @@ export default function Home() {
                                 Self description and career narrative
                             </label>
                             <textarea
+                                onChange={(e) => setSelfDescription(e.target.value)}
                                 id="selfDescription"
                                 name="selfDescription"
                                 placeholder="Describe yourself in a few sentences — your background, core strengths, years of experience, or specific areas you want to highlight for this interview..."
                             />
                         </section>
 
-                        <button className="button primary-button generate-button" type="button">
+                        <button 
+                        onClick={handleGenerateReport}
+                        className="button primary-button generate-button" type="button">
                             <span aria-hidden="true">ϟ</span>
                             Generate Interview Report
                             <span className="button-arrow" aria-hidden="true">→</span>

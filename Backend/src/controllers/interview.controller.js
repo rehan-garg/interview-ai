@@ -7,6 +7,11 @@ const interviewReportModel = require('../models/interviewReport.model')
  * @description controller to generate interview report based on user self descroption, resume and job description
  */
 async function generateInterviewReportController(req, res) {
+    if (!req.file) {
+        return res.status(400).json({
+            message: "Resume file is missing"
+        });
+    }
     
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const { selfDescription, jobDescription } = req.body
@@ -59,7 +64,7 @@ async function getInterviewReportByIdController(req, res) {
  * @description controller to get all interview reports of a user
  */
 async function getAllInterviewReportsController(req, res) {
-    const interviewReports = interviewReportModel.find({id: req.user.id}).sort({createdAt: -1}).select("-resume selfDescription -jobDescription -__v -updatedAt -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan ")
+    const interviewReports = await interviewReportModel.find({user: req.user.id}).sort({createdAt: -1}).select("-resume selfDescription -jobDescription -__v -updatedAt -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan ")
 
     return res.status(200).json({
         message: "Interview reports fecthed successfully",
