@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 export default function Home() {
-    const {loading, generateReport, reports, getReports} = useInterview()
+    const {generateReport, reports, getReports} = useInterview()
     const [jobDescription, setJobDescription] = useState("")
     const [selfDescription, setSelfDescription] = useState("")
     const [selectedResume, setSelectedResume] = useState(null)
+    const [isGenerating, setIsGenerating] = useState(false)
+    const [generationError, setGenerationError] = useState("")
     const resumeInputRef = useRef()
     const navigate = useNavigate()
 
@@ -15,19 +17,19 @@ export default function Home() {
         getReports()
     }, [getReports])
 
-    if(loading) {
-        return (
-            <main className="loading-screen">
-                <h1>Loading your interview plan...</h1>
-            </main>
-        )
-    }
-
     const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[0]
+        setIsGenerating(true)
+        setGenerationError("")
 
-        const data = await generateReport({jobDescription, selfDescription, resumeFile})
-        navigate(`/interview/${data._id}`)
+        try {
+            const data = await generateReport({jobDescription, selfDescription, resumeFile: selectedResume})
+            navigate(`/interview/${data._id}`)
+        } catch (error) {
+            console.error(error)
+            setGenerationError("We couldn't generate your report. Please try again.")
+        } finally {
+            setIsGenerating(false)
+        }
     }
 
     const handleReset = () => {
@@ -80,6 +82,7 @@ export default function Home() {
                             Target job description
                         </label>
                         <textarea
+                            value={jobDescription}
                             onChange={(e) => setJobDescription(e.target.value)}
                             id="jobDescription"
                             name="jobDescription"
@@ -135,6 +138,7 @@ export default function Home() {
                                 Self description and career narrative
                             </label>
                             <textarea
+                                value={selfDescription}
                                 onChange={(e) => setSelfDescription(e.target.value)}
                                 id="selfDescription"
                                 name="selfDescription"
@@ -142,13 +146,27 @@ export default function Home() {
                             />
                         </section>
 
-                        <button 
-                        onClick={handleGenerateReport}
-                        className="button primary-button generate-button" type="button">
-                            <span aria-hidden="true">ϟ</span>
-                            Generate Interview Report
-                            <span className="button-arrow" aria-hidden="true">→</span>
+                        <button
+                            onClick={handleGenerateReport}
+                            className="button primary-button generate-button"
+                            type="button"
+                            disabled={isGenerating}
+                            aria-busy={isGenerating}
+                        >
+                            {isGenerating ? (
+                                <>
+                                    <span className="generate-spinner" aria-hidden="true" />
+                                    Generating report...
+                                </>
+                            ) : (
+                                <>
+                                    <span aria-hidden="true">ϟ</span>
+                                    Generate Interview Report
+                                    <span className="button-arrow" aria-hidden="true">→</span>
+                                </>
+                            )}
                         </button>
+                        {generationError && <p className="generate-error" role="alert">{generationError}</p>}
                     </div>
                 </form>
             </section>

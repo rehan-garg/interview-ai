@@ -1,5 +1,6 @@
 const express = require('express')
 const authMiddleware = require('../middlewares/auth.middleware')
+const interviewLimiter = require('../middlewares/rateLimit.middleware')
 const interviewController = require('../controllers/interview.controller')
 const upload = require('../middlewares/file.middleware')
 
@@ -11,7 +12,7 @@ const interviewRouter = express.Router()
  * @description generate new interview report on the basis of user self-description, resume pdf and job-description
  * @access private
  */
-interviewRouter.post('/', authMiddleware.authUser, upload.single('resume'), interviewController.generateInterviewReportController)
+interviewRouter.post('/', authMiddleware.authUser, interviewLimiter, upload.single('resume'), interviewController.generateInterviewReportController)
 
 /**
  * @route GET /api/interview/report/:interviewId
@@ -32,6 +33,6 @@ interviewRouter.get('/', authMiddleware.authUser, interviewController.getAllInte
  * @description generate resume pdf on the basis of user self description, resume and job description
  * @access private
  */
-interviewRouter.post('/resume/pdf/:interviewReportId', authMiddleware.authUser, interviewController.generateResumePdfController)
+interviewRouter.post('/resume/pdf/:interviewReportId', authMiddleware.authUser, interviewLimiter, interviewController.generateResumePdfController)
 
 module.exports = interviewRouter

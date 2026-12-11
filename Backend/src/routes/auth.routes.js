@@ -1,6 +1,7 @@
 const express = require('express')
 const authRouter = express.Router()
 const authMiddleware = require('../middlewares/auth.middleware')
+const authLimiter = require('../middlewares/rateLimit.middleware')
 
 
 const { 
@@ -15,14 +16,14 @@ const {
  * @description Register a new user
  * @access public
  */
-authRouter.post('/register', registerUserController)
+authRouter.post('/register', authLimiter, registerUserController)
 
 /**
  * @route POST /api/auth/login
  * @description Login user with email, username, password
  * @access public
  */
-authRouter.post('/login', loginUserController)
+authRouter.post('/login', authLimiter, loginUserController)
 
 
 /**

@@ -320,9 +320,33 @@
             transform: translateY(1px);
         }
 
+        &:disabled {
+            cursor: wait;
+            filter: brightness(0.82);
+            transform: none;
+        }
+
         .button-arrow {
             font-size: 1.2rem;
         }
+    }
+
+    .generate-spinner {
+        width: 1rem;
+        height: 1rem;
+        flex: 0 0 auto;
+        border: 2px solid rgba(17, 19, 62, 0.35);
+        border-top-color: #11133e;
+        border-radius: 50%;
+        animation: generate-spinner-spin 700ms linear infinite;
+    }
+
+    .generate-error {
+        margin: -0.5rem 0 0;
+        color: #ff9aa9;
+        font-size: 0.75rem;
+        line-height: 1.5;
+        text-align: center;
     }
 
     .recent-reports {
@@ -367,6 +391,18 @@
             color: #abb2c7;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.62rem;
+        }
+    }
+
+    @keyframes generate-spinner-spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home .generate-spinner {
+            animation: none;
         }
     }
 
