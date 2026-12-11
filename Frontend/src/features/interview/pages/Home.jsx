@@ -1,15 +1,18 @@
 import "../style/home.scss"
 import { useInterview } from "../hooks/useInterview"
-import { useState } from "react"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 export default function Home() {
-    const {loading, generateReport} = useInterview()
+    const {loading, generateReport, reports, getReports} = useInterview()
     const [jobDescription, setJobDescription] = useState("")
     const [selfDescription, setSelfDescription] = useState("")
     const resumeInputRef = useRef()
     const navigate = useNavigate()
+
+    useEffect(() => {
+        getReports()
+    }, [getReports])
 
     if(loading) {
         return (
@@ -24,6 +27,25 @@ export default function Home() {
 
         const data = await generateReport({jobDescription, selfDescription, resumeFile})
         navigate(`/interview/${data._id}`)
+    }
+
+    const handleReset = () => {
+        setJobDescription("")
+        setSelfDescription("")
+    }
+
+    const formatReportDate = (createdAt) => {
+        const date = new Date(createdAt)
+
+        if (Number.isNaN(date.getTime())) {
+            return "Date unavailable"
+        }
+
+        return new Intl.DateTimeFormat("en", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        }).format(date)
     }
 
     return (
@@ -41,7 +63,7 @@ export default function Home() {
                     </p>
                 </header>
 
-                <form className="interview-input-group">
+                <form className="interview-input-group" onReset={handleReset}>
                     <section className="panel job-panel" aria-labelledby="job-title">
                         <div className="panel-heading">
                             <span className="heading-icon" aria-hidden="true">▱</span>
@@ -115,6 +137,44 @@ export default function Home() {
                     </div>
                 </form>
             </section>
+
+            {
+                reports.length > 0 && (
+                    <section className="recent-reports">
+                        <div className="recent-reports-heading">
+                            <div>
+                                <span className="recent-eyebrow">Saved reports</span>
+                                <h2>My Recent Interview Plans</h2>
+                            </div>
+                            <span className="report-count">{reports.length} {reports.length === 1 ? "report" : "reports"}</span>
+                        </div>
+                        <ul className="reports-list">
+                            {reports.map(report => (
+                                <li key={report._id}>
+                                    <button
+                                        type="button"
+                                        className="report-item"
+                                        onClick={() => navigate(`/interview/${report._id}`)}
+                                        aria-label={`Open ${report.title || "untitled"} interview plan`}
+                                    >
+                                        <span className="report-icon" aria-hidden="true">▱</span>
+                                        <span className="report-details">
+                                            <strong>{report.title || "Untitled Position"}</strong>
+                                            <span className="report-meta">Generated on {formatReportDate(report.createdAt)}</span>
+                                        </span>
+                                        {typeof report.matchScore === "number" && (
+                                            <span className="report-score" title="Match score">
+                                                {report.matchScore}<small>%</small>
+                                            </span>
+                                        )}
+                                        <span className="report-arrow" aria-hidden="true">→</span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )
+            }
         </main>
     )
 }

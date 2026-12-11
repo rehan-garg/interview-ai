@@ -1,25 +1,10 @@
 const {GoogleGenAI} = require('@google/genai')
 const {z} = require('zod')
+const puppeteer = require("puppeteer")
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 });
-
-async function invokeGeminiAI() {
-    try {
-        const response = await ai.models.generateContent({
-            model: "gemini-3.5-flash-lite",
-            contents: "Hello gemini, explain what is interview",
-        })
-    
-        console.log(response.text)
-    } catch (error) {
-        console.log("Error in using ai service. Please try again later !! ", error)
-    } finally {
-        console.log("Tried calling ai service")
-    }
-}
-
 
 const interviewReportSchema = z.object({
     matchScore: z.number().min(0).max(100).describe("A score between 0 to 100 indicating how well a candidate's profile matches with the job description and how well the candidate is aligned in terms of skills for the job"),
@@ -75,6 +60,46 @@ async function generateInterviewReport({resume, selfDescription, jobDescription}
         console.error("There was an error in generating the report from Gemini:", error)
         throw error
     }
+}
+
+async function generatePdfFromHtml(htmlContent) {
+    try {
+        const browser = await puppeteer.launch();
+        const page = await browser.newPage();
+        await page.setContent(htmlContent, {waitUntil: 'networkidle0'})
+    
+        const pdfBuffer = await page.pdf({format: "A4"})
+        await browser.close()
+        return pdfBuffer
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+
+async function generateResumePdf({resume, selfDescription, jobDescription}) {
+    const resumePdfSchema = z.object({
+        html: z.string().describe("The HTML content of the resume which can be converted to PDF using puppeteer")
+    })
+
+    const prompt = `Generate a resume for a candidate with the following details:
+    Resume: ${resume}
+    Self Description: ${selfDescription}
+    Job Description: ${jobDescription}
+    
+    the response should be a JSON object with a single field "html" which contains the HTML content of the resume which can be converted to PDF using puppeteer`
+
+    const response = await ai.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: prompt, 
+        config: {
+                responseMimeType: "application/json",
+                responseJsonSchema: z.toJSONSchema(interviewReportSchema, {target: "draft-07"})
+            }
+    })
+
+    const jsonContent = JSON.parse(response.text)
+
 }
 
 module.exports = generateInterviewReport
