@@ -12,6 +12,27 @@ Interview AI helps candidates prepare for a specific role. Upload a PDF resume, 
 - Saved interview plans for each account
 - Downloadable, role-tailored PDF resumes
 
+## How it works
+
+The user uploads a resume and role details through the React application. The backend validates the request, extracts text from the PDF, sends the candidate and job information to Google GenAI, and stores the generated report in MongoDB.
+
+1. **Create an account or sign in** to start a private interview preparation workspace.
+2. **Enter the target role** by adding the job description and optional career narrative.
+3. **Upload a resume** in PDF format, up to 3 MB.
+4. **Generate a report** with a role match score, skill gaps, technical questions, behavioral questions, and a day-by-day plan.
+5. **Review and save reports** under the signed-in account.
+6. **Download a tailored resume** generated as a polished, ATS-friendly PDF.
+
+### Application screenshots
+
+| Login | Registration |
+| --- | --- |
+| ![Interview AI login screen](./Frontend/public/login.png) | ![Interview AI registration screen](./Frontend/public/register.png) |
+
+| Report builder and saved plans | Interview preparation report |
+| --- | --- |
+| ![Interview AI report builder](./Frontend/public/home.png) | ![Interview AI interview report](./Frontend/public/interview-report.png) |
+
 ## Technology
 
 | Area | Stack |
