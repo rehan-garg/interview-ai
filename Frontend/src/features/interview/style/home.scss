@@ -230,6 +230,16 @@
             background: #111522;
         }
 
+        &.upload-area--selected {
+            border-color: rgba(91, 211, 170, 0.62);
+            background: rgba(24, 55, 53, 0.24);
+
+            .upload-icon {
+                background: rgba(55, 202, 160, 0.14);
+                color: #82ddbb;
+            }
+        }
+
         input {
             position: absolute;
             width: 1px;
@@ -241,8 +251,15 @@
         }
 
         strong {
+            max-width: 100%;
+            padding: 0 0.5rem;
             font-size: 0.8rem;
             font-weight: 650;
+        }
+
+        .upload-file-name {
+            overflow-wrap: anywhere;
+            text-align: center;
         }
     }
 

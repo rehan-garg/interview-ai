@@ -7,6 +7,7 @@ export default function Home() {
     const {loading, generateReport, reports, getReports} = useInterview()
     const [jobDescription, setJobDescription] = useState("")
     const [selfDescription, setSelfDescription] = useState("")
+    const [selectedResume, setSelectedResume] = useState(null)
     const resumeInputRef = useRef()
     const navigate = useNavigate()
 
@@ -32,6 +33,7 @@ export default function Home() {
     const handleReset = () => {
         setJobDescription("")
         setSelfDescription("")
+        setSelectedResume(null)
     }
 
     const formatReportDate = (createdAt) => {
@@ -99,11 +101,24 @@ export default function Home() {
                                 <span className="heading-note"><span aria-hidden="true">✧</span> Upload resume &amp; self description together for best results</span>
                             </div>
 
-                            <label className="upload-area" htmlFor="resume">
-                                <input ref={resumeInputRef} type="file" name="resume" id="resume" accept=".pdf,application/pdf" />
-                                <span className="upload-icon" aria-hidden="true">⇧</span>
-                                <strong>Click to browse for your PDF</strong>
-                                <span className="upload-hint">PDF up to 3MB (ATS format optimized)</span>
+                            <label className={`upload-area${selectedResume ? " upload-area--selected" : ""}`} htmlFor="resume">
+                                <input
+                                    ref={resumeInputRef}
+                                    onChange={(event) => setSelectedResume(event.target.files?.[0] ?? null)}
+                                    type="file"
+                                    name="resume"
+                                    id="resume"
+                                    accept=".pdf,application/pdf"
+                                />
+                                <span className="upload-icon" aria-hidden="true">{selectedResume ? "✓" : "⇧"}</span>
+                                <strong className={selectedResume ? "upload-file-name" : ""} aria-live="polite">
+                                    {selectedResume ? selectedResume.name : "Click to browse for your PDF"}
+                                </strong>
+                                <span className="upload-hint">
+                                    {selectedResume
+                                        ? `Selected for upload · ${(selectedResume.size / 1024).toFixed(0)} KB`
+                                        : "PDF up to 3MB (ATS format optimized)"}
+                                </span>
                             </label>
                         </section>
 

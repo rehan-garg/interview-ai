@@ -131,6 +131,46 @@
         }
     }
 
+    .resume-download-button {
+        white-space: nowrap;
+
+        &[aria-busy='true'] {
+            border-color: rgba(171, 160, 255, 0.3);
+            background: linear-gradient(105deg, #555487 0%, #4b397e 58%, #421d75 100%);
+            box-shadow: none;
+            color: #e0ddff;
+            cursor: wait;
+
+            &:hover,
+            &:active {
+                filter: none;
+                transform: none;
+            }
+
+            svg {
+                display: none;
+            }
+        }
+    }
+
+    .download-spinner {
+        width: 0.9rem;
+        height: 0.9rem;
+        flex: 0 0 auto;
+        border: 2px solid rgba(224, 221, 255, 0.35);
+        border-top-color: #e0ddff;
+        border-radius: 50%;
+        animation: resume-download-spin 700ms linear infinite;
+    }
+
+    .resume-download-error {
+        align-self: flex-end;
+        margin: -0.75rem 0 0;
+        color: #ff9aa9;
+        font-size: 0.72rem;
+        line-height: 1.5;
+    }
+
     .interview-divider,
     .sidebar-divider {
         background: rgba(126, 139, 164, 0.16);
@@ -473,6 +513,12 @@
     .skill-tag--high::before {
         background: #ff758c;
         box-shadow: 0 0 0 3px rgba(255, 117, 140, 0.1);
+    }
+}
+
+@keyframes resume-download-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 

@@ -41,3 +41,15 @@ export const getAllInterviewReports = async () => {
 
     return response.data
 }
+
+/**
+ * @description generates resume based on user self description, job description and resume
+ */
+
+export const generateResumePdf = async (interviewId) => {
+    const response = await api.post(`/api/interview/resume/pdf/${interviewId}`, null, {
+        responseType: 'blob'
+    })
+
+    return response.data
+}

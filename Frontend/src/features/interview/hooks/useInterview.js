@@ -1,4 +1,4 @@
-import { generateInterviewReport, getInterviewReportById, getAllInterviewReports } from "../services/interview.api";
+import { generateInterviewReport, getInterviewReportById, getAllInterviewReports, generateResumePdf } from "../services/interview.api";
 import { InterviewContext } from "../interview.context";
 import { useCallback, useContext } from "react";
 
@@ -37,7 +37,7 @@ export const useInterview = () => {
         }
     }, [setLoading, setReport])
 
-    const getReports = useCallback(async () => {
+    const getReports = async () => {
         setLoading(false)
         try {
             const response = await getAllInterviewReports()
@@ -47,8 +47,23 @@ export const useInterview = () => {
         } finally {
             setLoading(false)
         }
-    }, [setLoading, setReports])
+    }
 
+    const getResumePdf = async (interviewReportId) => {
+        try {
+            const response = await generateResumePdf(interviewReportId)
+            const url = window.URL.createObjectURL(new Blob([response], {type: 'application/pdf'}))
+            const link = document.createElement("a")
+            link.href = url
+            link.setAttribute('download', `resume_${interviewReportId}.pdf`)
+            document.body.appendChild(link)
+            link.click()
+            link.remove()
+            window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
+        } catch (error) {
+            throw new Error("Unable to download your resume.", { cause: error })
+        }
+    }
 
-    return { loading, report, reports, generateReport, getReportById, getReports }
+    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf }
 }
