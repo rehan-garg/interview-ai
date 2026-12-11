@@ -8,13 +8,20 @@ export default function Register() {
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    const [error, setError] = useState("")
 
     const {loading, handleRegister} = useAuth()
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-        await handleRegister({username, email, password})
-        navigate('/')
+        setError("")
+
+        try {
+            await handleRegister({username, email, password})
+            navigate('/')
+        } catch (error) {
+            setError(error.response?.data?.message || "Registration failed. Please try again.")
+        }
     }
 
 
@@ -32,6 +39,7 @@ export default function Register() {
             <div className="form-container">
                 <h1>Register</h1>
 
+                {error && <p className="error-message">{error}</p>}
                 <form onSubmit={handleSubmit}>
                     <div className="input-group">
                         <label htmlFor="username">Username</label>

@@ -15,6 +15,7 @@ export async function register({username, email, password}) {
 
     } catch (error) {
         console.log("Error in calling register route from frontend", error)
+        throw error
     }
 }
 
@@ -29,18 +30,20 @@ export async function login({username, email, password}) {
 
     } catch (error) {
         console.log("Error in calling login route from frontend", error)
+        throw error
     }
 }
 
 
 export async function logout() {
     try {
-        const response = await api.get('/api/auth/logout')
+        const response = await api.post('/api/auth/logout')
 
         return response.data
 
     } catch (error) {
         console.log("Error in calling logout route from frontend", error)
+        throw error
     }
 }
 
@@ -53,5 +56,6 @@ export async function getMe() {
 
     } catch (error) {
         console.log("Error in calling get-me route from frontend", error)
+        throw error
     }
 }

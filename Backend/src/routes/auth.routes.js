@@ -30,7 +30,7 @@ authRouter.post('/login', loginUserController)
  * @description clear token from user cookies and add the token in blacklist
  * @access public
  */
-authRouter.get('/logout', logoutUserController)
+authRouter.post('/logout', authMiddleware.authUser, logoutUserController)
 
 
 /**

@@ -1,7 +1,6 @@
 import { useContext, useEffect } from "react";
 import { AuthContext } from "../auth.context.jsx";
 import { register, login, logout, getMe } from "../services/auth.api.js";
-import Login from "../pages/Login.jsx";
 
 
 export const useAuth = () => {
@@ -17,6 +16,7 @@ export const useAuth = () => {
             setUser(data.user)
         } catch (error) {
             console.log("Error in handleLogin", error)
+            throw error
         } finally {
             setLoading(false)
         }
@@ -31,6 +31,7 @@ export const useAuth = () => {
             setUser(data.user)
         } catch (error) {
             console.log("Error in handleRegister", error)
+            throw error
         } finally {
             setLoading(false)
         }
@@ -41,10 +42,11 @@ export const useAuth = () => {
         setLoading(true)
 
         try {
-            const data = await logout()
+            await logout()
             setUser(null)
         } catch (error) {
             console.log("Error in handleLogout", error)
+            throw error
         } finally {
             setLoading(false)
         }
@@ -57,7 +59,8 @@ export const useAuth = () => {
                 const data = await getMe()
                 setUser(data.user)
             } catch (error) {
-                
+                setUser(null);
+                console.log("Could not fetch authenticated user", error);
             } finally {
                 setLoading(false)
             }

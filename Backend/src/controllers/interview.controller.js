@@ -13,18 +13,33 @@ async function generateInterviewReportController(req, res) {
         });
     }
     
-    const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
+    const parser = new pdfParse.PDFParse({ data: req.file.buffer })
+    let resumeText
+
+    try {
+        const resumeContent = await parser.getText()
+        resumeText = resumeContent.text.trim()
+    } finally {
+        await parser.destroy()
+    }
+
+    if (!resumeText) {
+        return res.status(400).json({
+            message: "No text could be extracted from the resume PDF"
+        })
+    }
+
     const { selfDescription, jobDescription } = req.body
 
     const response = await generateInterviewReport({ 
-        resume: resumeContent,
+        resume: resumeText,
         selfDescription,
         jobDescription
     })
 
     const interviewReport = await interviewReportModel.create({
         user: req.user.id,
-        resume: resumeContent.text,
+        resume: resumeText,
         selfDescription,
         jobDescription,
         ...response,
@@ -82,10 +97,13 @@ async function generateResumePdfController(req, res) {
     // console.log("Interview Report ID:", req.params.interviewReportId);
     // console.log("Original URL:", req.originalUrl);
 
-    const interviewReport = await interviewReportModel.findById(interviewReportId)
+    const interviewReport = await interviewReportModel.findOne({
+        _id: interviewReportId,
+        user: req.user.id
+    })
 
     if(!interviewReport) {
-        return res.status(400).json({
+        return res.status(404).json({
             message: "Interview report not found"
         })
     }

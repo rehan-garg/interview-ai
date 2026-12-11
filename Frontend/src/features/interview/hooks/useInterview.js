@@ -37,7 +37,7 @@ export const useInterview = () => {
         }
     }, [setLoading, setReport])
 
-    const getReports = async () => {
+    const getReports = useCallback(async () => {
         setLoading(false)
         try {
             const response = await getAllInterviewReports()
@@ -47,7 +47,7 @@ export const useInterview = () => {
         } finally {
             setLoading(false)
         }
-    }
+    }, [])
 
     const getResumePdf = async (interviewReportId) => {
         try {
