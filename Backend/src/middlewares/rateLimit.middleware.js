@@ -1,7 +1,7 @@
-import rateLimit from "express-rate-limit"
+const rateLimit = require("express-rate-limit");
 
-export const authLimiter = rateLimit({
-    windowMs: 15*60*1000,
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
     limit: 10,
     standardHeaders: "draft-8",
     legacyHeaders: false,
@@ -9,10 +9,10 @@ export const authLimiter = rateLimit({
         success: false,
         message: "Too many authentication attempts. Please try again later."
     }
-})
+});
 
-export const interviewLimiter = rateLimit({
-    windowMs: 15*60*1000,
+const interviewLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
     limit: 5,
     standardHeaders: "draft-8",
     legacyHeaders: false,
@@ -22,4 +22,7 @@ export const interviewLimiter = rateLimit({
     }
 });
 
-module.exports = {authLimiter, interviewLimiter}
+module.exports = {
+    authLimiter,
+    interviewLimiter
+};
